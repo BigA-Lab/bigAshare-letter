@@ -237,6 +237,14 @@
   .fk-up{background:var(--red-soft);color:var(--red);border:1px solid var(--red-line)}
   .fk-new{background:var(--blue-soft);color:#1d4ed8;border:1px solid var(--blue-line)}
   .fk-warn{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
+  .bridge-a{margin-top:11px;padding:11px 12px 9px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px}
+  .bridge-at{font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:7px}
+  .anom-box{background:#fff;border:1px solid #ddd6fe;border-top:3px solid #7c3aed;border-radius:14px;padding:14px 16px 10px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+  .anom-t{font-size:14px;font-weight:800;color:#5b21b6;margin-bottom:8px}
+  .anom-i{padding:7px 0;border-bottom:1px solid #f5f3ff;font-size:13.5px;color:var(--text);line-height:1.62}.anom-i:last-child{border-bottom:none}
+  .anom-i b{color:var(--ink)}.anom-i i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)}
+  .ank{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;margin-right:6px;background:#f5f3ff;color:#6d28d9;border:1px solid #ddd6fe}
+  .ank-stock{background:var(--blue-soft);color:#1d4ed8;border-color:var(--blue-line)}
 
   /* Dark action card */
   .watch{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 17px 12px;margin-bottom:14px}
@@ -354,6 +362,7 @@ function renderMorning(d) {
       ${(d.prev_close_bridge.items || []).map(x => `<div class="bridge-i"><b>${esc(x.label)}</b>：${esc(x.text)}</div>`).join('')}
       ${(d.prev_close_bridge.ladder || []).length ? `<div class="bridge-l"><div class="bridge-lt">${esc(d.prev_close_bridge.ladder_title || '昨日连板梯队速览')}</div>${d.prev_close_bridge.ladder.map(r => `<div class="ld"><span class="lb">${esc(r.tier)}</span><span>${esc(r.text)}</span></div>`).join('')}</div>` : ''}
       ${(d.prev_close_bridge.focus_picks || []).length ? `<div class="bridge-f"><div class="bridge-ft">${esc(d.prev_close_bridge.focus_title || '今早重点关注与避坑推演（昨日梯队 × 隔夜消息）')}</div>${d.prev_close_bridge.focus_picks.map(p => `<div class="bridge-fi"><span class="fk fk-${esc(p.kind || 'new')}">${esc(p.tag)}</span><b>${esc(p.target)}</b>：${esc(p.analysis)}</div>`).join('')}</div>` : ''}
+      ${(d.prev_close_bridge.anomaly_check || []).length ? `<div class="bridge-a"><div class="bridge-at">${esc(d.prev_close_bridge.anomaly_title || '昨日暗流异动 × 隔夜消息先手验证')}</div>${d.prev_close_bridge.anomaly_check.map(a => `<div class="bridge-fi"><span class="fk fk-${a.kind === 'hit' ? 'up' : (a.kind === 'fade' ? 'warn' : 'new')}">${esc(a.tag)}</span><b>${esc(a.target)}</b>：${esc(a.analysis)}</div>`).join('')}</div>` : ''}
     </section>` : '';
 
   return `
@@ -409,20 +418,27 @@ function renderClose(d) {
     </article>`;
   }).join('');
 
+  const anomalies = (d.anomalies || []).length ? `
+    <div class="sl">三、暗流异动雷达（低位进资金 & 辨识度异动 · 供次日早盘验证）</div>
+    <section class="anom-box">
+      <div class="anom-t">主线之外的资金暗流（非头条但已有量价/净流入信号）</div>
+      ${d.anomalies.map(a => `<div class="anom-i"><span class="ank ${a.kind === 'stock' ? 'ank-stock' : ''}">${esc(a.tag || '暗流')}</span><b>${esc(a.name)}</b>${a.code ? ` <i>${esc(a.code)}</i>` : ''}：${esc(a.text)}</div>`).join('')}
+    </section>` : '';
+
   const lhb = (d.lhb || []).length ? `
-    <div class="sl">三、龙虎榜 & 筹码反证（截至 ${esc(d.lhb_cutoff || '17:00')}）</div>
+    <div class="sl">四、龙虎榜 & 筹码反证（截至 ${esc(d.lhb_cutoff || '17:00')}）</div>
     <div class="card">${d.lhb.map(x =>
       `<div class="lh"><b>${esc(x.name)}</b> <i>${esc(x.code)}</i><span class="ltag ltag-${esc(x.tone || 'mix')}">${esc(x.tag)}</span><div>${esc(x.text)}</div></div>`
     ).join('')}</div>` : '';
 
   const risks = (d.risks || []).length ? `
-    <div class="sl">四、亏钱效应 & 盘后新雷</div>
+    <div class="sl">五、亏钱效应 & 盘后新雷</div>
     <div class="box box-risk"><div class="bt">短线保命提示（避开踩踏与复牌/戴帽雷区）</div>${d.risks.map(r =>
       `<div class="bi"><b>${esc(r.label)}</b>：${esc(r.text)}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">↗原文</a>` : ''}</div>`
     ).join('')}</div>` : '';
 
   const plans = (d.plans || []).length ? `
-    <section class="watch"><h3>五、明日 09:25–10:00 条件式交易剧本</h3>${d.plans.map((p, i) =>
+    <section class="watch"><h3>六、明日 09:25–10:00 条件式交易剧本</h3>${d.plans.map((p, i) =>
       `<div class="wi"><b>${i + 1}. ${esc(p.title)}</b><br>${esc(p.text)}</div>`
     ).join('')}</section>` : '';
 
@@ -436,7 +452,7 @@ function renderClose(d) {
     </section>
     ${ladderHtml}
     <div class="sl">二、主线与轮动拆解（Top ${(d.themes || []).length}）</div>
-    ${themes}${lhb}${risks}${plans}`;
+    ${themes}${anomalies}${lhb}${risks}${plans}`;
 }
 
 async function loadCurrent() {
