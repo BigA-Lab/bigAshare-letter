@@ -89,14 +89,14 @@ def main():
         subprocess.run(
             [
                 "git", "-C", str(ROOT),
-                "-c", "user.name=OceanWangTech Bot",
-                "-c", "user.email=bot@oceanwangtech.github.io",
+                "-c", "user.name=BigA-Lab Bot",
+                "-c", "user.email=bot@biga-lab.github.io",
                 "commit", "-m", f"publish({a.date}): {label}",
             ],
             check=True,
         )
         subprocess.run(["git", "-C", str(ROOT), "push", "origin", "main"], check=True)
-        print(f"Pushed to origin/main -> https://oceanwangtech.github.io/#{a.date}/{a.kind}")
+        print(f"Pushed to origin/main -> https://biga-lab.github.io/bigAshare-letter/#{a.date}/{a.kind}")
 
 
 if __name__ == "__main__":
