@@ -119,7 +119,7 @@
   .hero-badge.blue{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.24);color:#e2e8f0}
   .hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
   .hero-title-group{min-width:0}
-  .hero-date{font-size:12.5px;color:#94a3b8;margin-bottom:3px}
+  .hero-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:#94a3b8;margin-bottom:4px}
   .hero-head h1{margin-bottom:0}
   .hero-verify{
     flex:none;text-align:right;
@@ -477,8 +477,16 @@ function renderClose(d) {
 
   return `
     <section class="hero">
-      <div class="hero-top"><span>${esc(d.date_label)}</span><span class="hero-badge">${esc(d.cycle || '短线复盘')}</span></div>
-      <h1>${esc(d.title || 'A股短线收盘复盘')}</h1>
+      <div class="hero-head">
+        <div class="hero-title-group">
+          <div class="hero-date"><span>${esc(d.date_label)}</span>${d.cycle ? `<span class="hero-badge">${esc(d.cycle)}</span>` : ''}</div>
+          <h1>${esc(d.title || 'A股短线收盘复盘')}</h1>
+        </div>
+        <div class="hero-verify">
+          <span class="hero-verify-main">${esc(d.badge || '马什么梅 × 马冬梅 交叉验证')}</span>
+          <span class="hero-verify-sub">${esc(d.badge_sub || 'Astra × Neon')}</span>
+        </div>
+      </div>
       <div class="hero-sub">${esc(d.verdict)}</div>
       <div class="mgrid">${metrics}</div>
       ${d.indices_line ? `<div class="idx-line">${esc(d.indices_line)}</div>` : ''}
