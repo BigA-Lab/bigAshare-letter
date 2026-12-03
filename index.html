@@ -65,11 +65,13 @@
   }
   .tab.active{background:#fff;color:#0f172a}
   .tab:disabled{opacity:.35;cursor:not-allowed}
-  .gh-link{
-    font-size:12px;color:#cbd5e1;padding:5px 10px;border-radius:8px;
-    border:1px solid rgba(255,255,255,.18);text-decoration:none;
+  .gh-link{display:none}
+  .stats-pill{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:4px 13px;font-size:12px;color:var(--muted);margin-bottom:8px;
   }
-  .gh-link:hover{background:rgba(255,255,255,.1);color:#fff;text-decoration:none}
+  .stats-pill b{color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:700}
 
   /* Main container */
   .wrap{max-width:860px;margin:0 auto;padding:18px 14px 48px}
@@ -231,7 +233,6 @@
         <button id="tabMorning" class="tab" data-kind="morning">早盘消息</button>
         <button id="tabClose" class="tab" data-kind="close">短线收盘</button>
       </div>
-      <a class="gh-link" href="https://github.com/OceanWangTech/oceanwangtech.github.io" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </header>
@@ -240,10 +241,15 @@
   <div id="recentStrip" class="recent-strip"></div>
   <div id="app"><div class="empty">正在加载最新日报数据…</div></div>
   <footer>
-    开源 AI 辅助信息整理与复盘归档（Codex × Neon 双视角核验），所有内容仅供研究参考，不构成任何投资建议。<br>
-    仓库地址：<a href="https://github.com/OceanWangTech/oceanwangtech.github.io" target="_blank" rel="noopener">OceanWangTech/oceanwangtech.github.io</a>
+    <div class="stats-pill">
+      <span id="vercount_container_site_uv">访客人数 <b id="vercount_value_site_uv">-</b></span>
+      <span>·</span>
+      <span id="vercount_container_site_pv">总浏览量 <b id="vercount_value_site_pv">-</b></span>
+    </div>
+    <div>OceanWangTech · A股双模型每日早晚报归档，所有内容仅供研究参考，不构成任何投资建议。</div>
   </footer>
 </main>
+<script defer src="https://events.vercount.one/js"></script>
 
 <script>
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
