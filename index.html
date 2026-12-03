@@ -228,6 +228,8 @@
   .bridge-t{font-size:15px;font-weight:800;color:#1e3a8a}
   .bridge-b{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--blue-soft);color:#1d4ed8;border:1px solid var(--blue-line)}
   .bridge-i{font-size:13.5px;color:var(--text);line-height:1.65;margin-bottom:6px}.bridge-i:last-child{margin-bottom:0}.bridge-i b{color:var(--ink)}
+  .bridge-l{margin-top:10px;padding-top:9px;border-top:1px dashed #cbd5e1}
+  .bridge-lt{font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:6px}
 
   /* Dark action card */
   .watch{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 17px 12px;margin-bottom:14px}
@@ -338,11 +340,12 @@ function renderMorning(d) {
       `<div class="wi"><b>${i + 1}. ${esc(w.title)}</b><br>${esc(w.text)}</div>`
     ).join('')}</section>` : '';
 
-  const bridge = (d.prev_close_bridge && (d.prev_close_bridge.items || []).length) ? `
-    <div class="sl">承接上一交易日收盘（盘面锚点 × 隔夜变数）</div>
+  const bridge = (d.prev_close_bridge && ((d.prev_close_bridge.items || []).length || (d.prev_close_bridge.ladder || []).length)) ? `
+    <div class="sl">承接上一交易日收盘（盘面锚点 × 昨日连板梯队）</div>
     <section class="bridge">
       <div class="bridge-h"><span class="bridge-t">${esc(d.prev_close_bridge.title || '昨日收盘衔接')}</span>${d.prev_close_bridge.cycle ? `<span class="bridge-b">${esc(d.prev_close_bridge.cycle)}</span>` : ''}</div>
-      ${d.prev_close_bridge.items.map(x => `<div class="bridge-i"><b>${esc(x.label)}</b>：${esc(x.text)}</div>`).join('')}
+      ${(d.prev_close_bridge.items || []).map(x => `<div class="bridge-i"><b>${esc(x.label)}</b>：${esc(x.text)}</div>`).join('')}
+      ${(d.prev_close_bridge.ladder || []).length ? `<div class="bridge-l"><div class="bridge-lt">${esc(d.prev_close_bridge.ladder_title || '昨日连板梯队速览')}</div>${d.prev_close_bridge.ladder.map(r => `<div class="ld"><span class="lb">${esc(r.tier)}</span><span>${esc(r.text)}</span></div>`).join('')}</div>` : ''}
     </section>` : '';
 
   return `
