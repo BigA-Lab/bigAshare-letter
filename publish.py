@@ -110,6 +110,24 @@ def validate_close_consistency(obj: dict):
             if b >= 3 and b not in summary_tiers:
                 errors.append(f"分板块存在 {b}板({actual})，但 ladder_summary 未列出 {b}板({actual})。")
 
+    # 2b. Cross-check market_ladder (if present) against aggregated sector counts
+    mladder = obj.get("market_ladder") or []
+    if mladder and market_counts:
+        ml_counts = {}
+        for row in mladder:
+            if row.get("empty"):
+                overlaps = [b for b in _parse_tier_range(row.get("tier", "")) if market_counts.get(b, 0) > 0]
+                if overlaps:
+                    errors.append(f"market_ladder 标注「{row.get('tier')}」全市场断层，但分板块存在 {overlaps} 板。")
+                continue
+            m = re.match(r"^(\d+)板(?:\((\d+)\))?$", (row.get("tier") or "").strip())
+            if m:
+                b, c = int(m.group(1)), int(m.group(2)) if m.group(2) else 1
+                if b >= 2:
+                    ml_counts[b] = ml_counts.get(b, 0) + c
+        if ml_counts != market_counts:
+            errors.append(f"market_ladder 板位统计 {ml_counts} 与分板块加总 {market_counts} 不一致。")
+
     # 3. Ensure sector-level empty gaps that exist in OTHER sectors explicitly say "本板块"
     for sec in sectors:
         sec_name = sec.get("sector", "未命名板块")

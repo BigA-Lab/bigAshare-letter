@@ -416,6 +416,11 @@ function renderClose(d) {
   ).join('');
 
   let ladderHtml = '';
+  const marketLadderCard = (d.market_ladder || []).length ? `
+    <div class="card" style="border-top:3px solid #dc2626">
+      <div class="sbh" style="margin-bottom:8px;padding-bottom:7px"><span class="sbn" style="font-size:15px">全市场连板天梯（全口径）</span><span class="sbs sbs-full">${esc(d.market_ladder_badge || '按板位总览')}</span></div>
+      ${d.market_ladder.map(r => `<div class="ld"><span class="lb ${r.empty ? 'lb0' : ''}">${esc(r.tier)}</span><span>${esc(r.text)}</span></div>`).join('')}
+    </div>` : '';
   if ((d.ladder_by_sector || []).length) {
     const blocks = d.ladder_by_sector.map(sec => {
       const st = sec.state || 'other';
@@ -427,8 +432,8 @@ function renderClose(d) {
         ${tiers}
       </div>`;
     }).join('');
-    const summaryBar = d.ladder_summary ? `<div class="note" style="margin-top:0;margin-bottom:10px"><b>全市场连板总览：</b>${esc(d.ladder_summary)}</div>` : '';
-    ladderHtml = `<div class="sl">一、分板块连板梯队（看梯队完整度 & 断层）</div><div class="card">${summaryBar}${blocks}${d.break_note ? `<div class="note note-warn"><b>断板冷暖：</b>${esc(d.break_note)}</div>` : ''}</div>`;
+    const summaryBar = (!marketLadderCard && d.ladder_summary) ? `<div class="note" style="margin-top:0;margin-bottom:10px"><b>全市场连板总览：</b>${esc(d.ladder_summary)}</div>` : '';
+    ladderHtml = `<div class="sl">一、全市场连板天梯 & 分板块拆解</div>${marketLadderCard}<div class="card"><div class="sbh" style="margin-bottom:10px;padding-bottom:7px"><span class="sbn" style="font-size:14.5px">分板块内部梯队（看主线完整度 & 本板块断层）</span></div>${summaryBar}${blocks}${d.break_note ? `<div class="note note-warn"><b>断板冷暖：</b>${esc(d.break_note)}</div>` : ''}</div>`;
   }
 
   const toneMap = {bull:'b-bull', bear:'b-bear', mix:'b-mix', neutral:'b-neutral'};
