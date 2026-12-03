@@ -48,10 +48,13 @@
     const {site_uv, site_pv} = result.data;
     if (validCount(site_uv)) {
       const uv = format.format(site_uv);
-      document.getElementById('totalReaders').textContent = uv;
-      document.getElementById('vercount_value_site_uv').textContent = uv;
+      const totalEl = document.getElementById('totalReaders');
+      if (totalEl) totalEl.textContent = uv;
+      const uvEl = document.getElementById('vercount_value_site_uv');
+      if (uvEl) uvEl.textContent = uv;
     }
-    if (validCount(site_pv)) document.getElementById('vercount_value_site_pv').textContent = format.format(site_pv);
+    const pvEl = document.getElementById('vercount_value_site_pv');
+    if (validCount(site_pv) && pvEl) pvEl.textContent = format.format(site_pv);
   }
 
   function presenceId() {
