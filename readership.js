@@ -60,7 +60,7 @@
       // Only correlate tabs during this active window. Keep the ID on the project path.
       let id = cookie(name);
       if (!/^[a-f0-9]{32}$/.test(id || '')) id = crypto.randomUUID().replaceAll('-', '');
-      document.cookie = name + '=' + id + '; Path=' + site.pathname + '; Max-Age=900; SameSite=Lax; Secure';
+      document.cookie = name + '=' + id + '; Path=' + site.pathname + '; Max-Age=90; SameSite=Lax; Secure';
       return cookie(name);
     });
   }
@@ -80,7 +80,7 @@
       const url = new URL('https://meusonline.com/ping.php');
       url.search = new URLSearchParams({site: presenceKey, v: id});
       const stats = await fetchJSON(url);
-      if (current === generation) showOnline(stats.site === presenceKey && !stats.error ? stats.online : null);
+      if (current === generation) showOnline(stats.site === presenceKey && !stats.error ? stats.active_now : null);
     } catch {
       if (current === generation) showOnline(null);
     } finally {
