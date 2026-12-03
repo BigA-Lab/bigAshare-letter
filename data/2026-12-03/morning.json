@@ -1,0 +1,339 @@
+{
+  "title": "A股早盘消息卡片",
+  "date_label": "2026年12月3日 · 周四",
+  "badge": "Codex × 码冬梅双视角",
+  "subtitle": "口径：09:30 前公开信息交叉核验 · 方向与逻辑为分析推断",
+  "tldr": [
+    {
+      "tone": "bull",
+      "label": "主线",
+      "text": "新央企「中国特种化工集团」正式登记，民爆与特种化工整合落地"
+    },
+    {
+      "tone": "mix",
+      "label": "分化",
+      "text": "海外力推抗量子密码，但格尔/华胜/华强密集公告降温，英伟达 -3%"
+    },
+    {
+      "tone": "risk",
+      "label": "排雷",
+      "text": "原油/PX/纯苯/沪锡/黄金走强；天山股份明日戴帽 ST、威士顿实控人留置"
+    }
+  ],
+  "cards": [
+    {
+      "title": "新央企「中国特种化工集团」正式组建",
+      "sentiment": "偏利好",
+      "tags": [
+        "民爆",
+        "特种化工",
+        "电子特气"
+      ],
+      "source_tag": "双源印证",
+      "fact": "国资委批准组建并完成工商登记。兵器工业集团将江南化工 21.74% 股份及北化股份控股股东 100% 股权先行托管给新集团，后续拟无偿划转。",
+      "links": [
+        {
+          "label": "央广网",
+          "url": "https://finance.cnr.cn/ycbd/20261203/t20261203_527891179.shtml"
+        },
+        {
+          "label": "江南化工公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225704079.PDF"
+        },
+        {
+          "label": "北化股份公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225704009.PDF"
+        }
+      ],
+      "logic": "托管对象与划转路径明确，打开央企特种材料整合预期；公告未涉涨价或新单，须区分“真划转”与外围跟风。",
+      "stocks": [
+        {
+          "name": "江南化工",
+          "code": "002226",
+          "note": "直接划转"
+        },
+        {
+          "name": "北化股份",
+          "code": "002246",
+          "note": "直接划转"
+        },
+        {
+          "name": "保利联合",
+          "code": "002037"
+        },
+        {
+          "name": "中船特气",
+          "code": "688146"
+        },
+        {
+          "name": "凯美特气",
+          "code": "002549"
+        }
+      ]
+    },
+    {
+      "title": "九丰并购提氦 + 能源化工与贵金属齐涨",
+      "sentiment": "多空交织",
+      "tags": [
+        "工业气体",
+        "油气化工",
+        "黄金/锡"
+      ],
+      "source_tag": "双源互补",
+      "fact": "九丰能源拟 11.2 亿现金收购 40 万方提氦 + 40 万吨 LNG 资产（上交所就 291.69% 增值率问询）。国内燃料油 +5%、原油/集运欧线/沪锡 +4%、PX/纯苯 +3%；隔夜 COMEX 黄金 +1.65%、白银 +3.52%。",
+      "links": [
+        {
+          "label": "上交所问询函",
+          "url": "https://www.sse.com.cn/disclosure/credibility/supervision/inquiries/enquiry/c/10839749/files/3945e8f3803f49ea9865a2f919a53624.pdf"
+        },
+        {
+          "label": "新华社油价",
+          "url": "https://www.xinhuanet.com/fortune/20261203/bbbfea23bb94471d9a037a112b0f55be/c.html"
+        },
+        {
+          "label": "财联社贵金属",
+          "url": "https://www.cls.cn/detail/2551333"
+        }
+      ],
+      "logic": "气源扩张与地缘风险提振资源品情绪；但炼化看价差、沪锡现货未跟涨、高溢价并购仍待问询核验。",
+      "stocks": [
+        {
+          "name": "九丰能源",
+          "code": "605090"
+        },
+        {
+          "name": "中国海油",
+          "code": "600938"
+        },
+        {
+          "name": "山东黄金",
+          "code": "600547"
+        },
+        {
+          "name": "中远海控",
+          "code": "601919"
+        },
+        {
+          "name": "锡业股份",
+          "code": "000960"
+        }
+      ]
+    },
+    {
+      "title": "抗量子密码催化 vs 热门科技公告降温",
+      "sentiment": "多空交织",
+      "tags": [
+        "量子科技",
+        "网络安全",
+        "华为算力"
+      ],
+      "source_tag": "双源印证",
+      "fact": "美国 NSA 及六大科技巨头敦促立即向抗量子密码（PQC）迁移。另一边，格尔软件称抗量子收入有限；华胜天成向华为采购不超 1,000 万；深圳华强称 AI 算力综合服务收入占比不足 0.4%。",
+      "links": [
+        {
+          "label": "NSA原文",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "label": "格尔软件公告",
+          "url": "https://vip.stock.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12737928&stockid=603232"
+        },
+        {
+          "label": "华胜天成公告",
+          "url": "https://static.cninfo.com.cn/finalpage/2026-12-03/1225704243.PDF"
+        }
+      ],
+      "logic": "海外安全指引强化国产替代主题，但高位热门股密集披露极低收入占比，短期警惕纯题材博弈分歧。",
+      "stocks": [
+        {
+          "name": "格尔软件",
+          "code": "603232"
+        },
+        {
+          "name": "国盾量子",
+          "code": "688027"
+        },
+        {
+          "name": "三未信安",
+          "code": "688489"
+        },
+        {
+          "name": "华胜天成",
+          "code": "600410",
+          "warn": true,
+          "note": "降温"
+        },
+        {
+          "name": "深圳华强",
+          "code": "000062",
+          "warn": true,
+          "note": "降温"
+        }
+      ]
+    },
+    {
+      "title": "商业航天：快舟十一号遥十发射成功",
+      "sentiment": "偏利好",
+      "tags": [
+        "商业航天",
+        "卫星测控"
+      ],
+      "source_tag": "Codex 补漏",
+      "fact": "12月2日 19:56 酒泉发射成功，将紫微科技研制的迪迩六号、迪迩十一号空间试验器组合体送入预定轨道。",
+      "links": [
+        {
+          "label": "新华社通稿",
+          "url": "https://www3.xinhuanet.com/tech/20261202/d99c918ffd514c799cd216250b94bea9/c.html"
+        },
+        {
+          "label": "中新社采访",
+          "url": "https://www.chinanews.com/gn/2026/12-02/10741680.shtml"
+        }
+      ],
+      "logic": "实质入轨里程碑强化商业发射频次预期；后续看在轨试验进展与配套订单落地，避免仅凭概念外推。",
+      "stocks": [
+        {
+          "name": "中科星图",
+          "code": "688568",
+          "note": "未确认本次合同"
+        },
+        {
+          "name": "航天电器",
+          "code": "002025"
+        }
+      ]
+    },
+    {
+      "title": "隔夜英伟达回调 + 存储现货走弱 + 富时调样",
+      "sentiment": "多空交织",
+      "tags": [
+        "海外算力",
+        "存储芯片",
+        "富时A50/A150"
+      ],
+      "source_tag": "双源互补",
+      "fact": "隔夜英伟达 -3.00%、纳指 -0.45%（金龙 +0.73%）；512Gb NAND 现货周跌 8.18%、DDR4 跌 2.66%。富时 A50 纳江苏/宁波银行等，调出兆易创新/天孚通信；长鑫科技纳入 A150（12月18日生效）。",
+      "links": [
+        {
+          "label": "财联社美股",
+          "url": "https://www.cls.cn/detail/2551337"
+        },
+        {
+          "label": "TrendForce",
+          "url": "https://www.trendforce.com/news/2026/12/02/insights-memory-spot-price-update-512gb-tlc-wafer-spot-prices-fall-8-18-on-weak-nand-demand-outlook-for-the-coming-quarter/"
+        },
+        {
+          "label": "富时原件",
+          "url": "https://www.lseg.com/en/media-centre/press-releases/ftse-russell/2026/ftse-china-index-series-quarterly-review-q4-2026"
+        }
+      ],
+      "logic": "外盘 AI 与消费级存储现货偏压制；被动指数调仓对金融蓝筹及 A150 新晋标的偏正面。",
+      "stocks": [
+        {
+          "name": "中际旭创",
+          "code": "300308",
+          "warn": true
+        },
+        {
+          "name": "江波龙",
+          "code": "301308",
+          "warn": true
+        },
+        {
+          "name": "江苏银行",
+          "code": "600919"
+        },
+        {
+          "name": "宁波银行",
+          "code": "002142"
+        }
+      ]
+    }
+  ],
+  "quick_briefs": [
+    {
+      "title": "AI+城市治理",
+      "text": "9 部门部署 2030 年建成“城市治理智能体” → 数字政通 300075",
+      "url": "https://www.nda.gov.cn/sjj/zwgk/zcfb/1202/20261202193631146753972_pc.html"
+    },
+    {
+      "title": "基础教育新政",
+      "text": "两办强调 AI 素养与体育课，严控校外学科培训 → 科大讯飞 002230",
+      "url": "https://www.ccdi.gov.cn/toutun/202612/t20261202_525650.html"
+    },
+    {
+      "title": "光伏关税澄清",
+      "text": "美 BIS 明确部分多晶硅税号可排除另一项 301 税 → 晶科能源 688223",
+      "url": "https://public-inspection.federalregister.gov/2026-24712.pdf"
+    },
+    {
+      "title": "机器人 / XR",
+      "text": "腿式机器人 12/29 起出口管制（捷昌驱动 603583）；PICO 发 Space Pro（歌尔股份 002241）",
+      "url": "https://www.mofcom.gov.cn/zcfb/blgg/art/2026/art_e27c792dbe3f47b384e1114a50fa5555.html"
+    },
+    {
+      "title": "流动性观察",
+      "text": "11 月 MLF 回笼 2000 亿但国债+PSL 净投 2545 亿，DR007 低于 1.3%",
+      "url": "https://www.cnfin.com/hb-lb/detail/20261202/4503511_1.html"
+    }
+  ],
+  "bull_announcements": [
+    {
+      "name": "东阳光",
+      "code": "600673",
+      "text": "控股股东提议 6–12 亿注销回购 + 5–10 亿增持"
+    },
+    {
+      "name": "思特威-W",
+      "code": "688213",
+      "text": "拟 5–10 亿自有资金注销回购"
+    },
+    {
+      "name": "宁德时代",
+      "code": "300750",
+      "text": "累计回购 68.1 亿（月增约 7 亿）"
+    },
+    {
+      "name": "振华重工",
+      "code": "600320",
+      "text": "签 1–1.2 亿美元海上施工支持船合同"
+    }
+  ],
+  "risk_announcements": [
+    {
+      "name": "天山股份",
+      "code": "000877",
+      "text": "年报虚假记载拟受罚，明日复牌戴帽 ST"
+    },
+    {
+      "name": "威士顿",
+      "code": "301315",
+      "text": "实控人被监察机关采取留置措施"
+    },
+    {
+      "name": "德力/焦作万方",
+      "code": "002571/000612",
+      "text": "大股东杭州锦江集团遭证监会立案"
+    },
+    {
+      "name": "天玛智控",
+      "code": "688570",
+      "text": "12/7 解禁 56.54%；岭南股份被决定终止上市"
+    }
+  ],
+  "watchpoints": [
+    {
+      "title": "民爆/特化看扩散成色",
+      "text": "区分直接划转（江南化工/北化股份）与外围跟风，核查真公告支撑。"
+    },
+    {
+      "title": "高位科技看承接分化",
+      "text": "外盘回调 + 密集异动澄清后，看资金是否切向订单验证或低位防御。"
+    },
+    {
+      "title": "大宗看现货与价差",
+      "text": "对照原油炼化价差、沪锡现货升贴水与集运订舱价，避开戴帽/留置雷区。"
+    }
+  ],
+  "footer": "双模型汇总 · 关联个股仅供信息跟踪，不构成投资建议"
+}
