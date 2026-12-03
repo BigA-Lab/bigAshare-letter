@@ -230,6 +230,13 @@
   .bridge-i{font-size:13.5px;color:var(--text);line-height:1.65;margin-bottom:6px}.bridge-i:last-child{margin-bottom:0}.bridge-i b{color:var(--ink)}
   .bridge-l{margin-top:10px;padding-top:9px;border-top:1px dashed #cbd5e1}
   .bridge-lt{font-size:13px;font-weight:800;color:#1e3a8a;margin-bottom:6px}
+  .bridge-f{margin-top:11px;padding:11px 12px 9px;background:var(--amber-soft);border:1px solid var(--amber-line);border-radius:10px}
+  .bridge-ft{font-size:13px;font-weight:800;color:#92400e;margin-bottom:7px}
+  .bridge-fi{font-size:13px;color:var(--text);line-height:1.62;margin-bottom:7px}.bridge-fi:last-child{margin-bottom:0}.bridge-fi b{color:var(--ink)}
+  .fk{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;margin-right:6px}
+  .fk-up{background:var(--red-soft);color:var(--red);border:1px solid var(--red-line)}
+  .fk-new{background:var(--blue-soft);color:#1d4ed8;border:1px solid var(--blue-line)}
+  .fk-warn{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
 
   /* Dark action card */
   .watch{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:16px 17px 12px;margin-bottom:14px}
@@ -340,12 +347,13 @@ function renderMorning(d) {
       `<div class="wi"><b>${i + 1}. ${esc(w.title)}</b><br>${esc(w.text)}</div>`
     ).join('')}</section>` : '';
 
-  const bridge = (d.prev_close_bridge && ((d.prev_close_bridge.items || []).length || (d.prev_close_bridge.ladder || []).length)) ? `
-    <div class="sl">承接上一交易日收盘（盘面锚点 × 昨日连板梯队）</div>
+  const bridge = (d.prev_close_bridge && ((d.prev_close_bridge.items || []).length || (d.prev_close_bridge.ladder || []).length || (d.prev_close_bridge.focus_picks || []).length)) ? `
+    <div class="sl">承接上一交易日收盘（盘面锚点 × 昨日梯队 × 今早关注）</div>
     <section class="bridge">
       <div class="bridge-h"><span class="bridge-t">${esc(d.prev_close_bridge.title || '昨日收盘衔接')}</span>${d.prev_close_bridge.cycle ? `<span class="bridge-b">${esc(d.prev_close_bridge.cycle)}</span>` : ''}</div>
       ${(d.prev_close_bridge.items || []).map(x => `<div class="bridge-i"><b>${esc(x.label)}</b>：${esc(x.text)}</div>`).join('')}
       ${(d.prev_close_bridge.ladder || []).length ? `<div class="bridge-l"><div class="bridge-lt">${esc(d.prev_close_bridge.ladder_title || '昨日连板梯队速览')}</div>${d.prev_close_bridge.ladder.map(r => `<div class="ld"><span class="lb">${esc(r.tier)}</span><span>${esc(r.text)}</span></div>`).join('')}</div>` : ''}
+      ${(d.prev_close_bridge.focus_picks || []).length ? `<div class="bridge-f"><div class="bridge-ft">${esc(d.prev_close_bridge.focus_title || '今早重点关注与避坑推演（昨日梯队 × 隔夜消息）')}</div>${d.prev_close_bridge.focus_picks.map(p => `<div class="bridge-fi"><span class="fk fk-${esc(p.kind || 'new')}">${esc(p.tag)}</span><b>${esc(p.target)}</b>：${esc(p.analysis)}</div>`).join('')}</div>` : ''}
     </section>` : '';
 
   return `
