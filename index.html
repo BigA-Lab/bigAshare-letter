@@ -427,7 +427,8 @@ function renderClose(d) {
         ${tiers}
       </div>`;
     }).join('');
-    ladderHtml = `<div class="sl">一、分板块连板梯队（看梯队完整度 & 断层）</div><div class="card">${blocks}${d.break_note ? `<div class="note note-warn"><b>断板冷暖：</b>${esc(d.break_note)}</div>` : ''}</div>`;
+    const summaryBar = d.ladder_summary ? `<div class="note" style="margin-top:0;margin-bottom:10px"><b>全市场连板总览：</b>${esc(d.ladder_summary)}</div>` : '';
+    ladderHtml = `<div class="sl">一、分板块连板梯队（看梯队完整度 & 断层）</div><div class="card">${summaryBar}${blocks}${d.break_note ? `<div class="note note-warn"><b>断板冷暖：</b>${esc(d.break_note)}</div>` : ''}</div>`;
   }
 
   const toneMap = {bull:'b-bull', bear:'b-bear', mix:'b-mix', neutral:'b-neutral'};
