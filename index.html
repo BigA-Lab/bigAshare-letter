@@ -239,6 +239,9 @@
   .fk-warn{background:var(--green-soft);color:var(--green);border:1px solid var(--green-line)}
   .bridge-a{margin-top:11px;padding:11px 12px 9px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px}
   .bridge-at{font-size:13px;font-weight:800;color:#5b21b6;margin-bottom:7px}
+  .us-box{background:#fff;border:1px solid #cbd5e1;border-top:3px solid #0f172a;border-radius:14px;padding:14px 16px 12px;margin-bottom:14px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
+  .us-idx{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12.5px;color:var(--text);font-family:ui-monospace,Menlo,monospace;line-height:1.65;margin-bottom:10px}
+  .us-i{font-size:13.5px;color:var(--text);line-height:1.65;margin-bottom:7px}.us-i:last-child{margin-bottom:0}.us-i b{color:var(--ink)}
   .anom-box{background:#fff;border:1px solid #ddd6fe;border-top:3px solid #7c3aed;border-radius:14px;padding:14px 16px 10px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.03)}
   .anom-t{font-size:14px;font-weight:800;color:#5b21b6;margin-bottom:8px}
   .anom-i{padding:7px 0;border-bottom:1px solid #f5f3ff;font-size:13.5px;color:var(--text);line-height:1.62}.anom-i:last-child{border-bottom:none}
@@ -365,6 +368,13 @@ function renderMorning(d) {
       ${(d.prev_close_bridge.anomaly_check || []).length ? `<div class="bridge-a"><div class="bridge-at">${esc(d.prev_close_bridge.anomaly_title || '昨日暗流异动 × 隔夜消息先手验证')}</div>${d.prev_close_bridge.anomaly_check.map(a => `<div class="bridge-fi"><span class="fk fk-${a.kind === 'hit' ? 'up' : (a.kind === 'fade' ? 'warn' : 'new')}">${esc(a.tag)}</span><b>${esc(a.target)}</b>：${esc(a.analysis)}</div>`).join('')}</div>` : ''}
     </section>` : '';
 
+  const usMap = (d.us_market_map && (d.us_market_map.indices_line || (d.us_market_map.items || []).length)) ? `
+    <div class="sl">隔夜美股复盘 & A股映射（领涨 / 领跌传导）</div>
+    <section class="us-box">
+      ${d.us_market_map.indices_line ? `<div class="us-idx">${esc(d.us_market_map.indices_line)}</div>` : ''}
+      ${(d.us_market_map.items || []).map(x => `<div class="us-i"><span class="fk fk-${x.kind === 'up' ? 'up' : (x.kind === 'down' ? 'warn' : 'new')}">${esc(x.tag)}</span><b>${esc(x.sector)}</b>：${esc(x.map)}</div>`).join('')}
+    </section>` : '';
+
   return `
     <section class="hero">
       <div class="hero-top"><span>${esc(d.date_label)}</span><span class="hero-badge blue">${esc(d.badge || 'Codex × 码冬梅双视角')}</span></div>
@@ -373,6 +383,7 @@ function renderMorning(d) {
       ${tldr ? `<div class="tldr">${tldr}</div>` : ''}
     </section>
     ${bridge}
+    ${usMap}
     <div class="sl">TOP ${(d.cards || []).length} 核心催化</div>
     ${cards}${briefs}${annSection}${watch}`;
 }
