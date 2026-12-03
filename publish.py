@@ -110,9 +110,11 @@ def validate_close_consistency(obj: dict):
             if b >= 3 and b not in summary_tiers:
                 errors.append(f"分板块存在 {b}板({actual})，但 ladder_summary 未列出 {b}板({actual})。")
 
-    # 2b. Cross-check market_ladder (if present) against aggregated sector counts
+    # 2b. Cross-check market_ladder (required when ladder_by_sector is present) against aggregated sector counts
     mladder = obj.get("market_ladder") or []
-    if mladder and market_counts:
+    if not mladder:
+        errors.append("缺少必填字段 market_ladder（必须提供独立的全市场连板天梯卡片数据）。")
+    elif market_counts:
         ml_counts = {}
         for row in mladder:
             if row.get("empty"):
