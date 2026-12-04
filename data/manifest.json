@@ -1,6 +1,12 @@
 {
-  "updated_at": "2026-12-03 21:57:24 +08:00",
+  "updated_at": "2026-12-04 08:39:38 +08:00",
   "days": [
+    {
+      "date": "2026-12-04",
+      "weekday": "周五",
+      "morning": true,
+      "close": false
+    },
     {
       "date": "2026-12-03",
       "weekday": "周四",
