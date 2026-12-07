@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-07 08:39:05 +08:00",
+  "updated_at": "2026-12-07 17:11:16 +08:00",
   "days": [
     {
       "date": "2026-12-07",
       "weekday": "周一",
       "morning": true,
-      "close": false
+      "close": true,
+      "cycle": "缩量冰点修复"
     },
     {
       "date": "2026-12-06",
