@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-08 08:39:32 +08:00",
+  "updated_at": "2026-12-08 17:13:10 +08:00",
   "days": [
     {
       "date": "2026-12-08",
       "weekday": "周二",
       "morning": true,
-      "close": false
+      "close": true,
+      "cycle": "缩量普涨强修复"
     },
     {
       "date": "2026-12-07",
