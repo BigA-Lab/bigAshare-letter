@@ -1,6 +1,13 @@
 {
-  "updated_at": "2026-12-08 17:13:10 +08:00",
+  "updated_at": "2026-12-09 20:16:05 +08:00",
   "days": [
+    {
+      "date": "2026-12-09",
+      "weekday": "周三",
+      "morning": false,
+      "close": true,
+      "cycle": "普涨后缩量强分歧"
+    },
     {
       "date": "2026-12-08",
       "weekday": "周二",
