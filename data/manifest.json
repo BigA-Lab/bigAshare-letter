@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-10 11:13:26 +08:00",
+  "updated_at": "2026-12-10 17:12:08 +08:00",
   "days": [
     {
       "date": "2026-12-10",
       "weekday": "周四",
       "morning": true,
-      "close": false
+      "close": true,
+      "cycle": "放量普涨，高标换手"
     },
     {
       "date": "2026-12-09",
