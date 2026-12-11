@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-11 08:38:28 +08:00",
+  "updated_at": "2026-12-11 17:05:00 +08:00",
   "days": [
     {
       "date": "2026-12-11",
       "weekday": "周五",
       "morning": true,
-      "close": false
+      "close": true,
+      "cycle": "放量分歧，消费守高度"
     },
     {
       "date": "2026-12-10",
