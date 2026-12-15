@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-15 08:45:17 +08:00",
+  "updated_at": "2026-12-15 17:20:26 +08:00",
   "days": [
     {
       "date": "2026-12-15",
       "weekday": "周二",
       "morning": true,
-      "close": false
+      "close": true,
+      "cycle": "缩量退潮，硬科技切换"
     },
     {
       "date": "2026-12-14",
