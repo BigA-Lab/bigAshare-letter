@@ -1,11 +1,12 @@
 {
-  "updated_at": "2026-12-31 08:53:09 +08:00",
+  "updated_at": "2026-12-31 17:21:17 +08:00",
   "days": [
     {
       "date": "2026-12-31",
       "weekday": "周四",
       "morning": true,
-      "close": false
+      "close": true,
+      "cycle": "收官放量普涨，网安高潮与有色共振"
     },
     {
       "date": "2026-12-30",
